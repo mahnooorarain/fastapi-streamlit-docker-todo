@@ -71,3 +71,7 @@ def delete_todo(todo_id: int):
         return {"Error": "Todo does not exist"}
     del todos[todo_id]
     return {"Message": "Todo deleted successfully"}
+
+@app.get("/todos-count")
+def get_todos_count():
+    return {"total_todos": len(todos)}
